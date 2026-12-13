@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TeamBrain: one shared memory for an agent team</title>
+<meta name="description" content="TeamBrain is a demo console where three specialist agents coordinate through one shared Meko datapack: claims, findings, decisions and lessons, streamed live." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e9edf3'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' text-anchor='middle' fill='%230b0e13'%3ETB%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">TB</span>
+    <div>
+      <h1>TeamBrain</h1>
+      <p class="brand-sub">Three agents. One shared memory.</p>
+    </div>
+  </div>
+  <div class="mission">
+    <span class="micro-label">Mission</span>
+    <p>Prepare a launch brief for a fictional neighborhood coffee subscription.</p>
+  </div>
+  <div class="backend-badge" id="backendBadge" title="The backend and model lane this console is actually running on">
+    <span class="badge-dot" id="badgeDot" aria-hidden="true"></span>
+    <span class="badge-label" id="badgeLabel">Checking backend…</span>
+    <span class="badge-llm" id="badgeLlm"></span>
+  </div>
+  <button id="runBtn" class="run-btn" type="button">Run the demo</button>
+</header>
+
+<section class="explainer" aria-label="What am I watching">
+  <div class="explainer-cell">
+    <span class="micro-label">What this is</span>
+    <p>TeamBrain is a coordination protocol for agent teams. Three specialist
+    agents share <strong>one Meko datapack</strong> as their only memory.
+    They never message each other.</p>
+  </div>
+  <div class="explainer-cell">
+    <span class="micro-label">What to watch</span>
+    <p>A finding the executor <strong>reuses</strong> instead of re-researching.
+    A <strong>claim race</strong> on one task, settled by the board. Then
+    session 2: a brand-new team that <strong>remembers everything</strong>.</p>
+  </div>
+  <div class="explainer-cell">
+    <span class="micro-label">The team</span>
+    <p><strong>Research</strong> finds facts. <strong>Execute</strong> builds
+    from them. <strong>Check</strong> verifies and records decisions + lessons.</p>
+  </div>
+</section>
+
+<main class="layout">
+  <aside class="rail" aria-label="Agents">
+    <h2 class="micro-label rail-title">The team</h2>
+    <div id="agentCards" class="agent-cards"></div>
+    <div class="rail-note">
+      <span class="micro-label">How they coordinate</span>
+      <p>Agents never message each other. Every claim, finding, decision and
+      lesson is a record in one shared Meko datapack: the stream on the
+      right is that datapack, live.</p>
+    </div>
+  </aside>
+
+  <section class="stage" aria-label="Shared memory stream">
+    <div class="counter-strip" id="counters">
+      <div class="counter"><span class="counter-num" data-counter="reads">0</span><span class="micro-label">reads</span></div>
+      <div class="counter"><span class="counter-num" data-counter="writes">0</span><span class="micro-label">writes</span></div>
+      <div class="counter"><span class="counter-num" data-counter="searches">0</span><span class="micro-label">searches</span></div>
+      <div class="counter counter-accent"><span class="counter-num" data-counter="collisionsAvoided">0</span><span class="micro-label">collisions avoided</span></div>
+      <div class="counter counter-accent"><span class="counter-num" data-counter="findingsReused">0</span><span class="micro-label">findings reused</span></div>
+    </div>
+    <section class="ab-panel" aria-label="A/B: shared memory versus private memory">
+      <div class="ab-head">
+        <div class="ab-intro">
+          <span class="micro-label">A/B: why shared memory</span>
+          <p class="ab-sub">Same team, same tasks, same model. One run shares a
+          datapack; the other gives every agent a private memory and lets the
+          cost show.</p>
+        </div>
+        <button id="abBtn" class="run-btn ab-btn" type="button">Run A/B comparison</button>
+      </div>
+      <div id="abResults" class="ab-results" hidden>
+        <div class="ab-table-wrap">
+          <table class="ab-table">
+            <thead>
+              <tr><th scope="col">Metric</th><th scope="col">Shared</th><th scope="col">Isolated</th><th scope="col">Delta</th></tr>
+            </thead>
+            <tbody id="abBody"></tbody>
+          </table>
+        </div>
+        <p class="ab-verdict" id="abVerdict"></p>
+      </div>
+    </section>
+    <div id="stream" class="stream">
+      <div class="empty-state" id="emptyState">
+        <p class="empty-title">No records yet</p>
+        <p>Run the demo and watch the shared memory fill up: claims, findings,
+        decisions and lessons, written by three agents into one datapack.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "description": "TeamBrain \u2014 three specialist agents coordinating through one shared Meko datapack (claims, findings, decisions, lessons).",
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "name": "teambrain",
+  "private": true,
+  "scripts": {
+    "ab": "tsx scripts/ab.ts",
+    "demo": "tsx scripts/demo.ts",
+    "server": "tsx src/server/server.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

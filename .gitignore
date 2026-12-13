@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+data/
+ab-results.json
+*.local.json
+.DS_Store
+*.bak-*
