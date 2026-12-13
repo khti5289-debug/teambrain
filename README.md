@@ -19,8 +19,9 @@ for the same task, the protocol resolves it with a decision record instead of
 duplicated work — and when a brand-new session starts, the team recalls
 everything from the datapack. Nothing is re-asked. Nothing is re-researched.
 
-Built for **ContextCon: Remember Everything** (Theme #3 — Collaborative
-multi-agent systems). The demo scenario is fictional (a neighborhood coffee
+Built for **ContextCon: Remember Everything** — Theme #1, Coding Agents and
+the Agent Development Life Cycle (primary), with Theme #7, Best Auditability,
+as a named axis. The demo scenario is fictional (a neighborhood coffee
 subscription launch) and needs no real data.
 
 ## Quick start (no accounts, no keys, $0)
